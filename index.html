@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kenneths ritt og reiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+/* VOICE everyday: en veggkalender på kjøleskapet, rolig og tydelig
+   IDEA en trykt veggkalender med røde rittdager og blå reiseperioder tegnet inn med tusj
+   PICTURE årsstripe des–okt i sann tidsskala: blå reiseblokker, røde rittstreker
+   COLOUR hvit grunn, svart blekk, signalrød for ritt, kongeblå for reiser
+   TYPE Archivo bred 800 for titler og datoer, Archivo for tekst
+   LAYOUT tittel + forklaring øverst, årsstripe i full bredde, så én måned per rad: rutenett venstre, liste høyre; mobil: stablet */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121416);--ink:light-dark(#111,#eceef0);--mut:light-dark(#5d6166,#a3a8ae);--line:light-dark(#e2e4e7,#2a2e33);--red:light-dark(#d7001f,#ff5466);--redt:light-dark(#fde6e9,#3a1a1f);--blue:light-dark(#1559c4,#6aa8ff);--bluet:light-dark(#e3eefc,#172a45);--soft:light-dark(#f5f6f7,#1a1d20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-stretch:112%;font-weight:800;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-end}
+.leg{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15px}
+.leg span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.sw{width:18px;height:14px;border-radius:3px;display:inline-block}
+.sw.r{background:var(--red)}
+.sw.b{background:var(--bluet);border-top:4px solid var(--blue)}
+.sw.u{border:2px dashed var(--red)}
+.next{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.nx{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--soft)}
+.nx b{display:block;font-size:17px}
+.nx small{color:var(--mut);font-size:14px}
+.nx .when{font-weight:800;font-stretch:112%;white-space:nowrap}
+.nx.r .when{color:var(--red)}
+.nx.b .when{color:var(--blue)}
+.strip{position:relative;height:150px;margin-top:28px;border-top:3px solid var(--ink)}
+.strip .mo{position:absolute;bottom:0;height:24px;border-left:1px solid var(--line);font-size:13px;color:var(--mut);padding-left:4px;white-space:nowrap}
+.strip .tr{position:absolute;top:58px;height:42px;background:var(--bluet);border-top:5px solid var(--blue);border-radius:2px}
+.strip .tl{position:absolute;font-size:14px;font-weight:700;color:var(--blue);white-space:nowrap}
+.strip .rc{position:absolute;top:50px;width:3px;height:58px;background:var(--red);border-radius:2px;transform:translateX(-1px)}
+.strip .rc.a{width:6px;transform:translateX(-3px)}
+.strip .td{position:absolute;top:0;bottom:24px;border-left:2px dotted var(--ink)}
+.strip .tdl{position:absolute;top:4px;font-size:13px;font-weight:700;padding-left:5px;white-space:nowrap}
+.month{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 36px;padding:28px 0;border-top:1px solid var(--line)}
+.month h2{grid-column:1/-1;margin:0;font-size:30px;line-height:1.05;font-stretch:112%;font-weight:800;letter-spacing:-.02em}
+.month h2 small{font-size:16px;font-weight:400;color:var(--mut);font-stretch:100%;letter-spacing:0;margin-left:8px}
+.grid{display:grid;grid-template-columns:2.4em repeat(7,minmax(0,1fr));gap:3px;align-content:start}
+.wd{font-size:13px;color:var(--mut);padding:0 4px 4px}
+.wk{font-size:13px;color:var(--mut);font-weight:700;padding:4px 2px 0;text-align:right;font-variant-numeric:tabular-nums}
+.c{min-height:74px;border-radius:4px;padding:3px 4px;background:var(--soft);position:relative;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.c.x{background:none}
+.c.t{background:var(--bluet);box-shadow:inset 0 4px 0 var(--blue)}
+.c .n{font-size:14px;font-weight:700;line-height:1.3}
+.c .top{display:flex;justify-content:space-between;align-items:baseline;gap:2px}
+.c .h{font-size:12px;font-weight:700;white-space:nowrap;color:var(--ink);opacity:.8}
+.c .h.f{font-weight:400;color:var(--mut);opacity:1}
+.c.now .n{background:var(--ink);color:var(--bg);border-radius:20px;padding:0 6px;align-self:flex-start}
+.c .tt{font-size:12px;line-height:1.2;color:var(--blue);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font-size:12px;line-height:1.2;background:var(--red);color:#fff;border-radius:3px;padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.chip.u{background:var(--redt);color:var(--red);outline:2px dashed var(--red);outline-offset:-2px}
+.chip.a::before{content:"★ "}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.list li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:baseline}
+.list .dt{font-weight:800;font-stretch:112%;white-space:nowrap;font-size:15px}
+.list .r .dt{color:var(--red)}
+.list .b .dt{color:var(--blue)}
+.list b{font-weight:700}
+.list .pl{display:block;color:var(--mut);font-size:15px}
+.list .note{display:block;font-size:14px;color:var(--ink);margin-top:2px}
+.list .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:3px;padding:0 6px;margin-left:6px;white-space:nowrap}
+.tag.a{background:var(--red);color:#fff}
+.tag.u{border:1.5px dashed var(--red);color:var(--red)}
+.segs{margin:4px 0 0;padding:0;list-style:none;font-size:15px}
+.segs li{display:block;color:var(--ink)}
+.segs span{color:var(--mut);white-space:nowrap;display:inline-block;min-width:6.5em}
+.empty{color:var(--mut)}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:8px}
+@media(max-width:760px){.month{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1.7em repeat(7,minmax(0,1fr))}.wk{font-size:11px;padding:3px 1px 0}.c .top{flex-direction:column;gap:0}.c .h{font-size:11px}.c{min-height:44px;padding:2px}.c .tt{display:none}.chip{font-size:0;padding:0;height:8px;border-radius:2px}.chip.a::before{content:none}.c .n{font-size:13px}.strip{height:140px}.strip .tl{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.c.now{animation:p 1.2s ease-out 1}@keyframes p{from{outline:3px solid var(--ink)}to{outline:3px solid transparent}}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Kenneths ritt og reiser</h1>
+<p class="sub" id="span">Desember 2026 til oktober 2027</p>
+</div>
+<div class="leg">
+<span><i class="sw r"></i>Ritt</span>
+<span><i class="sw b"></i>Bortreist</span>
+<span>★ Hovedritt</span>
+<span><i class="sw u"></i>Usikkert</span>
+<span><b>2t45</b>&nbsp;Planlagt trening</span>
+</div>
+</div>
+<div class="next" id="next"></div>
+<div class="strip" id="strip" aria-label="Oversikt over hele perioden"></div>
+</div>
+</header>
+<main class="band" style="padding-top:0">
+<div class="wrap" id="months"></div>
+<p class="wrap foot" id="foot">Timene er planlagt trening per dag (sykkel og løping). De står bare der planen er skrevet ferdig, og kommer med etter hvert. «Fri» er hviledag. Ritt kan endres. Stedene for NM 2027 er ikke kunngjort. The Majestics er antatt på samme sted som i 2026. Rittene er hentet fra treningsplanen hans, og kalenderen lages på nytt når planen endres.</p>
+</main>
+<script>
+{
+const D = {"ritt": [{"dato": "2027-04-17", "navn": "Fanafjellet Rundt", "sted": "Bergen", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-04-18", "navn": "Rådalen Rundt", "sted": "Bergen", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-04-25", "navn": "Smaalenene Rundt", "sted": "Askim, Østfold", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-05-01", "navn": "Vårtråkken (tempo)", "sted": "Arendal/Tvedestrand", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-05-06", "navn": "Kongsvingerrittet", "sted": "Kongsvinger", "a": false, "usikker": true, "merk": ""}, {"dato": "2027-05-09", "navn": "Follorittet", "sted": "Ski, Akershus", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-05-15", "navn": "Fana 3-dagers, etappe 1 av 4", "sted": "Bergen", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-05-16", "navn": "Fana 3-dagers, etappe 2 og 3 av 4", "sted": "Bergen", "a": false, "usikker": false, "merk": "Samme dag som Ceresrittet: kjører ett av dem"}, {"dato": "2027-05-16", "navn": "Ceresrittet", "sted": "Leirsund, Lillestrøm", "a": false, "usikker": false, "merk": "Samme dag som Fana 3-dagers: kjører ett av dem"}, {"dato": "2027-05-17", "navn": "Fana 3-dagers, etappe 4 av 4", "sted": "Bergen", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-05-18", "navn": "Hamarrittet", "sted": "Hamar", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-05-23", "navn": "Nordmarka Rundt", "sted": "Oslo", "a": false, "usikker": true, "merk": ""}, {"dato": "2027-05-28", "navn": "Frøy (tempo)", "sted": "Ullensaker, Romerike", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-05-29", "navn": "Randsfjorden Rundt", "sted": "Brandbu, Hadeland", "a": false, "usikker": true, "merk": "Samme dag som Kristiansand–Hovden: kjører ett av dem"}, {"dato": "2027-05-29", "navn": "Kristiansand–Hovden, og sykler hjem igjen", "sted": "Kristiansand → Hovden", "a": false, "usikker": false, "merk": "Samme dag som Randsfjorden Rundt: kjører ett av dem"}, {"dato": "2027-06-05", "navn": "Telemark Tours 150 km", "sted": "Skien", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-06-06", "navn": "Tyrifjorden Rundt", "sted": "Sandvika, Bærum", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-06-26", "navn": "NM tempo", "sted": "Sted ikke kunngjort ennå", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-06-27", "navn": "NM fellesstart", "sted": "Sted ikke kunngjort ennå", "a": true, "usikker": false, "merk": ""}, {"dato": "2027-07-09", "navn": "The Majestics (tempo)", "sted": "Villars-sur-Ollon, Sveits", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-07-10", "navn": "The Majestics (fellesstart)", "sted": "Villars-sur-Ollon, Sveits", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-08-08", "navn": "Øyern Rundt", "sted": "Fetsund, Lillestrøm", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-08-22", "navn": "2-mila (tempo)", "sted": "Oslo", "a": false, "usikker": true, "merk": "Samme dag som han reiser: usikkert om han kjører"}, {"dato": "2027-08-24", "navn": "VM Gran Fondo", "sted": "Thônes → La Clusaz, Frankrike", "a": true, "usikker": false, "merk": ""}, {"dato": "2027-09-26", "navn": "5 Sjøen Rundt", "sted": "Halden", "a": false, "usikker": false, "merk": ""}, {"dato": "2027-10-03", "navn": "Tre Valli Varesine", "sted": "Varese, Italia", "a": true, "usikker": false, "merk": ""}], "reisedager": {"2026-12-26": {"reise": "Treningsleir Gran Canaria", "tekst": "Reiser ned"}, "2026-12-27": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2026-12-28": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2026-12-29": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2026-12-30": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2026-12-31": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2027-01-01": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2027-01-02": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2027-01-03": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2027-01-04": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-05": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-06": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-07": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-08": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-09": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2027-01-10": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria"}, "2027-01-11": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-12": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-13": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-14": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-15": {"reise": "Treningsleir Gran Canaria", "tekst": "Gran Canaria", "jobb": true}, "2027-01-16": {"reise": "Treningsleir Gran Canaria", "tekst": "Reiser hjem"}, "2027-03-20": {"reise": "Treningsleir Nice", "tekst": "Reiser ned"}, "2027-03-21": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-22": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-23": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-24": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-25": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-26": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-27": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-28": {"reise": "Treningsleir Nice", "tekst": "Nice"}, "2027-03-29": {"reise": "Treningsleir Nice", "tekst": "Reiser hjem"}, "2027-07-07": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Reiser til Alpene"}, "2027-07-08": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Villars-sur-Ollon (Sveits)"}, "2027-07-09": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Villars-sur-Ollon (Sveits)"}, "2027-07-10": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Villars-sur-Ollon (Sveits)"}, "2027-07-11": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Villars-sur-Ollon (Sveits)"}, "2027-07-12": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Thônes (Frankrike)"}, "2027-07-13": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Thônes (Frankrike)"}, "2027-07-14": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Thônes (Frankrike)"}, "2027-07-15": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Thônes (Frankrike)"}, "2027-07-16": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Thônes (Frankrike)"}, "2027-07-17": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Thônes (Frankrike)"}, "2027-07-18": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Alpe d'Huez (Frankrike)"}, "2027-07-19": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Alpe d'Huez (Frankrike)"}, "2027-07-20": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Alpe d'Huez (Frankrike)"}, "2027-07-21": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Alpe d'Huez (Frankrike)"}, "2027-07-22": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Alpe d'Huez (Frankrike)"}, "2027-07-23": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Alpe d'Huez (Frankrike)"}, "2027-07-24": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Alpe d'Huez (Frankrike)"}, "2027-07-25": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Bourg-Saint-Maurice (Frankrike)"}, "2027-07-26": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Bourg-Saint-Maurice (Frankrike)"}, "2027-07-27": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Bourg-Saint-Maurice (Frankrike)"}, "2027-07-28": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Bourg-Saint-Maurice (Frankrike)"}, "2027-07-29": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Bourg-Saint-Maurice (Frankrike)"}, "2027-07-30": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Mot flyplassen"}, "2027-07-31": {"reise": "Alpene: ritt, sykkeltur og ferie", "tekst": "Reiser hjem"}, "2027-08-22": {"reise": "VM Gran Fondo", "tekst": "Reiser ned"}, "2027-08-23": {"reise": "VM Gran Fondo", "tekst": "Thônes/La Clusaz (Frankrike)"}, "2027-08-24": {"reise": "VM Gran Fondo", "tekst": "Thônes/La Clusaz (Frankrike)"}, "2027-08-25": {"reise": "VM Gran Fondo", "tekst": "Thônes/La Clusaz (Frankrike)"}, "2027-08-26": {"reise": "VM Gran Fondo", "tekst": "Thônes/La Clusaz (Frankrike)"}, "2027-08-27": {"reise": "VM Gran Fondo", "tekst": "Thônes/La Clusaz (Frankrike)"}, "2027-08-28": {"reise": "VM Gran Fondo", "tekst": "Thônes/La Clusaz (Frankrike)"}, "2027-08-29": {"reise": "VM Gran Fondo", "tekst": "Reiser hjem"}, "2027-10-01": {"reise": "Rittreise til Varese", "tekst": "Reiser ned"}, "2027-10-02": {"reise": "Rittreise til Varese", "tekst": "Varese (Italia)"}, "2027-10-03": {"reise": "Rittreise til Varese", "tekst": "Varese (Italia)"}, "2027-10-04": {"reise": "Rittreise til Varese", "tekst": "Varese (Italia)"}, "2027-10-05": {"reise": "Rittreise til Varese", "tekst": "Reiser hjem"}}, "reiser": [{"fra": "2026-12-26", "til": "2027-01-16", "tittel": "Treningsleir Gran Canaria", "land": "Spania", "merk": ""}, {"fra": "2027-03-20", "til": "2027-03-29", "tittel": "Treningsleir Nice", "land": "Frankrike", "merk": ""}, {"fra": "2027-07-07", "til": "2027-07-31", "tittel": "Alpene: ritt, sykkeltur og ferie", "land": "Sveits og Frankrike", "merk": ""}, {"fra": "2027-08-22", "til": "2027-08-29", "tittel": "VM Gran Fondo", "land": "Frankrike", "merk": ""}, {"fra": "2027-10-01", "til": "2027-10-05", "tittel": "Rittreise til Varese", "land": "Italia", "merk": "Reisedatoene er antatt (samme opplegg som i 2026) og står ikke i planen ennå."}], "timer": {"2026-12-01": [165, 165], "2026-12-02": [150, 150], "2026-12-03": [90, 90], "2026-12-04": [45, 45], "2026-12-05": [150, 150], "2026-12-06": [180, 180], "2026-12-07": [0, 0], "2026-12-08": [162, 162], "2026-12-09": [45, 45], "2026-12-10": [90, 90], "2026-12-11": [105, 105], "2026-12-12": [225, 225], "2026-12-13": [285, 285], "2026-12-14": [0, 0], "2026-12-15": [45, 45], "2026-12-16": [90, 90], "2026-12-17": [180, 180], "2026-12-18": [90, 90], "2026-12-19": [105, 105], "2026-12-20": [315, 315], "2026-12-21": [0, 0], "2026-12-22": [75, 75], "2026-12-23": [105, 105], "2026-12-24": [45, 45], "2026-12-25": [90, 90], "2026-12-26": [0, 0], "2026-12-27": [240, 240], "2026-12-28": [270, 270], "2026-12-29": [330, 330], "2026-12-30": [210, 210], "2026-12-31": [240, 240], "2027-01-01": [270, 270], "2027-01-02": [360, 360], "2027-01-03": [315, 315], "2027-01-04": [210, 210], "2027-01-05": [210, 210], "2027-01-06": [240, 240], "2027-01-07": [240, 240], "2027-01-08": [210, 210], "2027-01-09": [360, 360], "2027-01-10": [315, 315], "2027-01-11": [210, 210], "2027-01-12": [240, 240], "2027-01-13": [240, 240], "2027-01-14": [240, 240], "2027-01-15": [240, 240], "2027-01-16": [0, 0], "2027-03-20": [120, 120], "2027-03-21": [300, 480], "2027-03-22": [300, 480], "2027-03-23": [300, 480], "2027-03-24": [300, 480], "2027-03-25": [300, 480], "2027-03-26": [300, 480], "2027-03-27": [300, 480], "2027-03-28": [300, 480], "2027-08-25": [300, 480], "2027-08-26": [300, 480], "2027-08-27": [300, 480], "2027-08-28": [300, 480]}, "fra": "2026-12-01", "til": "2027-10-31", "laget": "2026-12-07"};
+const MND = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+const MK = ["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"];
+const UKE = ["man","tir","ons","tor","fre","lør","søn"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const K = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const wd = d => (d.getDay()+6) % 7;
+const uke = d => { const t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 3 - wd(d)); const j = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - j) / 864e5 - 3 + wd(j)) / 7); };
+const kort = d => d.getDate() + ". " + MK[d.getMonth()];
+const span = (a, b) => a.getMonth() === b.getMonth() ? a.getDate() + ".–" + kort(b) : kort(a) + " – " + kort(b);
+const fm = m => m === 0 ? "Fri" : m < 60 ? m + " min" : Math.floor(m/60) + "t" + (m % 60 ? String(m % 60).padStart(2,"0") : "");
+const ft = ([a, b]) => a === b ? fm(a) : Math.round(a/60) + "–" + Math.round(b/60) + "t";
+const today = new Date(); today.setHours(0,0,0,0);
+const tk = K(today);
+const fra = P(D.fra), til = P(D.til);
+const days = Math.round((til - fra) / 864e5) + 1;
+const pct = d => (Math.round((d - fra) / 864e5) / days * 100).toFixed(3) + "%";
+const rittPaa = {};
+D.ritt.forEach(r => (rittPaa[r.dato] ||= []).push(r));
+const reiser = D.reiser.map(r => ({...r, f: P(r.fra), t: P(r.til)}));
+
+/* neste tre ting */
+const kommende = [
+  ...D.ritt.map(r => ({d: P(r.dato), r})),
+  ...reiser.map(t => ({d: t.f, t}))
+].filter(x => x.d >= today || (x.t && x.t.t >= today)).sort((a,b) => a.d - b.d).slice(0, 3);
+document.getElementById("next").innerHTML = kommende.map(x => x.r
+  ? `<div class="nx r"><span class="when">${UKE[wd(x.d)]} ${kort(x.d)}</span><b>${esc(x.r.navn)}</b><small>${esc(x.r.sted)}</small></div>`
+  : `<div class="nx b"><span class="when">${span(x.t.f, x.t.t)}</span><b>${esc(x.t.tittel)}</b><small>${esc(x.t.land)}</small></div>`).join("");
+
+/* årsstripe */
+const kortnavn = {"Treningsleir Gran Canaria":"Gran Canaria","Treningsleir Nice":"Nice","Alpene: ritt, sykkeltur og ferie":"Alpene","VM Gran Fondo":"VM","Rittreise til Varese":"Varese"};
+let s = "";
+for (let m = new Date(fra); m <= til; m = new Date(m.getFullYear(), m.getMonth()+1, 1)) {
+  const w = (new Date(m.getFullYear(), m.getMonth()+1, 0).getDate()) / days * 100;
+  s += `<div class="mo" style="left:${pct(m)};width:${w}%">${MK[m.getMonth()]}</div>`;
+}
+reiser.forEach((t, i) => {
+  const w = (Math.round((t.t - t.f)/864e5)+1) / days * 100;
+  s += `<div class="tr" style="left:${pct(t.f)};width:${w}%"></div>`;
+  s += `<div class="tl" style="left:${pct(t.f)};top:${i % 2 ? 104 : 30}px">${esc(kortnavn[t.tittel] || t.tittel)}</div>`;
+});
+D.ritt.forEach(r => { s += `<div class="rc${r.a ? " a" : ""}" style="left:${pct(P(r.dato))}" title="${esc(r.navn)}"></div>`; });
+if (today >= fra && today <= til) s += `<div class="td" style="left:${pct(today)}"></div><div class="tdl" style="left:${pct(today)}">I dag</div>`;
+document.getElementById("strip").innerHTML = s;
+
+/* måneder */
+let out = "";
+for (let m = new Date(fra); m <= til; m = new Date(m.getFullYear(), m.getMonth()+1, 1)) {
+  const y = m.getFullYear(), mo = m.getMonth();
+  const last = new Date(y, mo+1, 0);
+  let g = `<div class="wd wk">uke</div>` + UKE.map(u => `<div class="wd">${u}</div>`).join("");
+  g += `<div class="wk" title="Ukenummer">${uke(m)}</div>`;
+  for (let i = 0; i < wd(m); i++) g += `<div class="c x"></div>`;
+  for (let d = new Date(m); d <= last; d = add(d, 1)) {
+    if (wd(d) === 0 && d.getDate() !== 1) g += `<div class="wk" title="Ukenummer">${uke(d)}</div>`;
+    const k = K(d), rd = D.reisedager[k], rs = rittPaa[k] || [];
+    const vis = rd && (d.getDate() === 1 || wd(d) === 0 || !D.reisedager[K(add(d,-1))] || D.reisedager[K(add(d,-1))].tekst !== rd.tekst);
+    g += `<div class="c${rd ? " t" : ""}${k === tk ? " now" : ""}"${rd ? ` title="${esc(rd.tekst)}"` : ""}><span class="top"><span class="n">${d.getDate()}</span>${D.timer[k] ? `<span class="h${D.timer[k][1] === 0 ? " f" : ""}" title="Planlagt trening">${ft(D.timer[k])}</span>` : ""}</span>`
+      + (vis ? `<span class="tt">${esc(rd.tekst)}</span>` : "")
+      + rs.map(r => `<span class="chip${r.a ? " a" : ""}${r.usikker ? " u" : ""}" title="${esc(r.navn + ", " + r.sted)}">${esc(r.navn)}</span>`).join("")
+      + `</div>`;
+  }
+  const items = [];
+  reiser.filter(t => t.f <= last && t.t >= m).forEach(t => {
+    const segs = Object.entries(D.reisedager).filter(([k, v]) => v.reise === t.tittel).map(([k, v]) => [P(k), v]);
+    const grupper = [];
+    segs.forEach(([d, v]) => { const g0 = grupper[grupper.length-1]; if (g0 && g0.tekst === v.tekst) g0.t = d; else grupper.push({f: d, t: d, tekst: v.tekst}); });
+    const jobb = [];
+    segs.forEach(([d, v]) => { if (!v.jobb) return; const j = jobb[jobb.length-1]; if (j && K(add(j.t,1)) === K(d)) j.t = d; else jobb.push({f: d, t: d}); });
+    const fort = t.f < m;
+    let h = `<li class="b"><span class="dt">${fort ? "Forts." : kort(t.f)}</span><span><b>${esc(t.tittel)}</b><span class="pl">${span(t.f, t.t)} · ${esc(t.land)}</span>`;
+    if (!fort && grupper.length > 3) h += `<ul class="segs">${grupper.map(g1 => `<li><span>${g1.f - g1.t ? span(g1.f, g1.t) : kort(g1.f)}</span> ${esc(g1.tekst)}</li>`).join("")}</ul>`;
+    if (!fort && jobb.length) h += `<span class="note">Jobber derfra ${jobb.map(j => span(j.f, j.t)).join(" og ")}.</span>`;
+    if (!fort && t.merk) h += `<span class="note">${esc(t.merk)}</span>`;
+    items.push({d: fort ? m : t.f, h: h + `</span></li>`});
+  });
+  D.ritt.filter(r => { const d = P(r.dato); return d.getMonth() === mo && d.getFullYear() === y; }).forEach(r => {
+    const d = P(r.dato);
+    items.push({d, h: `<li class="r"><span class="dt">${UKE[wd(d)]} ${d.getDate()}.</span><span><b>${esc(r.navn)}</b>${r.a ? `<span class="tag a">Hovedritt</span>` : ""}${r.usikker ? `<span class="tag u">Usikkert</span>` : ""}<span class="pl">${esc(r.sted)}</span>${r.merk ? `<span class="note">${esc(r.merk)}</span>` : ""}</span></li>`});
+  });
+  items.sort((a, b) => a.d - b.d);
+  const tm = Object.entries(D.timer).filter(([k]) => { const d = P(k); return d.getMonth() === mo && d.getFullYear() === y; });
+  const lo = tm.reduce((a, [, v]) => a + v[0], 0) / 60, hi = tm.reduce((a, [, v]) => a + v[1], 0) / 60;
+  const tsum = !tm.length ? "" : " · " + (Math.round(lo) === Math.round(hi) ? Math.round(lo) : Math.round(lo) + "–" + Math.round(hi)) + " timer trening planlagt" + (tm.length < last.getDate() ? ` (${tm.length} av ${last.getDate()} dager)` : "");
+  const n = D.ritt.filter(r => { const d = P(r.dato); return d.getMonth() === mo && d.getFullYear() === y; }).length;
+  out += `<section class="month" id="m-${y}-${mo+1}"><h2>${MND[mo][0].toUpperCase() + MND[mo].slice(1)} ${y}<small>${n ? n + " ritt" : "ingen ritt"}${tsum}</small></h2>`
+    + `<div class="grid">${g}</div>`
+    + `<ul class="list">${items.length ? items.map(i => i.h).join("") : `<li><span class="dt">–</span><span class="empty">Hjemme. Ingen ritt eller reiser.</span></li>`}</ul></section>`;
+}
+document.getElementById("months").innerHTML = out;
+document.getElementById("span").textContent = `${MND[fra.getMonth()][0].toUpperCase() + MND[fra.getMonth()].slice(1)} ${fra.getFullYear()} til ${MND[til.getMonth()]} ${til.getFullYear()} · ${D.ritt.length} ritt · ${reiser.length} reiser`;
+}
+</script>
+</body>
+</html>
